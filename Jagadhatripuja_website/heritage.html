@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jagadhatri Utsav</title>
+  <link rel="icon" type="image/.png" href="Images/puja.png">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* BACKGROUND IMAGE */
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("Images/background_img.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  filter: brightness(0.9); 
+  z-index: -1; 
+}
+/*NAVBAR*/
+  .header{
+    font-family: 'cinzel Decorative',serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin: 0;
+    
+}
+
+.logo-img{
+    height: 80px;
+    width: 80px;
+ 
+}
+.logo {
+  font-weight: bold;
+  font-size: 30px;
+  align-items: center;
+  display: flex;
+  color: #c4bbce;
+  gap: 35px;
+}
+.navbar {
+      background-color: #EF7722;
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1000;
+    }
+
+    li {
+      list-style-type: none;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav_menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .nav_link {
+      transition: 0.7s ease;
+      font-weight: bolder;
+    }
+
+    .nav_link:hover {
+      color: black;
+    }
+
+    /* ========== Dropdown ========== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown_menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #FFECC0;
+      flex-direction: column;
+      min-width: 150px;
+      text-align: left;
+      border-radius: 5px;
+    }
+
+    .dropdown_menu li {
+      padding: 10px;
+    }
+
+    .dropdown_menu li a {
+      color: black;
+      font-weight: 500;
+      font-weight: bold;
+    }
+
+    .dropdown_menu li a:hover {
+      color: white;
+      font-weight: bolder;
+
+    }
+
+    /* Show dropdown on hover (desktop) */
+    .dropdown:hover .dropdown_menu {
+      display: flex;
+    }
+
+    /* ========== Hamburger ========== */
+    .haamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 3px;
+      position: absolute;
+      top : 25px;
+      right : 20px;
+      z-index: 200;
+
+    
+    }
+
+    .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: white;
+      transition: all 0.3s ease-in-out;
+      -webkit-transition: all 0.3s ease-in-out;
+      
+    }
+
+    @media(max-width:768px) {
+      .haamburger {
+        display: flex;
+      }
+
+      .haamburger.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .haamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .haamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .nav_menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        gap: 0;
+        flex-direction: column;
+        background-color: #FCB53B;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+      }
+
+      .nav_item {
+        margin: 16px 0;
+      }
+
+      .nav_menu.active {
+        left: 0;
+      }
+      .nav_menu.show{
+        display : flex;
+
+        
+
+      }
+      /* Dropdown inside mobile menu */
+      .dropdown_menu {
+        position: static;
+        display: none;
+        background-color: #FFECC0;
+        width: 100%;
+      }
+
+      .dropdown.active .dropdown_menu {
+        display: flex;
+      }
+    }
+    /* --- Animation --- */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Responsive Navbar */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  font-size: 26px;
+  color: #f4e3ce;
+}
+
+.menu-toggle i {
+  font-size: 28px;
+}
+@media (max-width: 768px) {
+  body::before {
+    background-position: center;
+    background-attachment: scroll;
+    opacity: 0.25;
+  }
+}
+
+
+/*HERITAGE*/
+    .heritage {
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .heritage h2 {
+      font-size: 2.5em;
+      color: #6a4227;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .heritage p {
+      color: #775252;
+      font-size: 1.1em;
+      margin-bottom: 40px;
+    }
+
+    /* 2 Columns layout */
+    .puja-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 50px;
+      justify-items: center;
+    }
+
+    .puja-card {
+      background: #fff;
+      border: 3px solid #e0c7a2;
+      border-radius: 20px;
+      width: 600px; 
+      box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    /* Card hover effect */
+    .puja-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.6); /* golden aura */
+    }
+
+    /* Photo container */
+    .puja-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .puja-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      transition: transform 0.5s ease, filter 0.5s ease;
+      display: block;
+    }
+
+    /* Photo hover  */
+    .puja-image::after {
+      content: '';
+      position: absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background: radial-gradient(circle, rgba(255,215,0,0.25) 0%, rgba(255,215,0,0) 70%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .puja-card:hover .puja-image::after {
+      opacity: 1;
+    }
+
+    .puja-card:hover img {
+      transform: scale(1.05);
+      filter: brightness(1.2);
+    }
+
+    .puja-card-content {
+      padding: 20px;
+      text-align: left;
+    }
+
+    .puja-card-content h3 {
+      color: #6a4227;
+      font-size: 1.7em;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .puja-card-content p {
+      font-size: 1.2em;
+      color: #444;
+      line-height: 1.6;
+      margin: 8px 0;
+    }
+
+    .location-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0e5dcc;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .location-link:hover {
+      color: #25be14;
+    }
+
+    /* ===== Footer Styling ===== */
+.hover-zoom {
+  transition: transform 0.5s ease, box-shadow 0.4s ease;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.hover-zoom:hover {
+  transform: scale(2.07); 
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25); /* Optional shadow effect */
+}
+  .footer-section {
+    background: #2c1a10;
+    color: #f4e3ce;
+    padding: 40px 20px 10px;
+    font-family: "Segoe UI", Roboto, sans-serif;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 28px;
+  }
+
+  .footer-section h3, .footer-section h4 {
+    color: #f7c87a;
+    margin-bottom: 10px;
+  }
+
+  .footer-section p, .footer-section li {
+    line-height: 1.6;
+    font-size: 0.95rem;
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-links a {
+    color: #f4e3ce;
+    text-decoration: none;
+  }
+  .footer-links a:hover {
+    color: #f7c87a;
+    text-decoration: underline;
+  }
+
+  .footer-social a {
+    color: #f7c87a;
+    text-decoration: none;
+    margin: 0 5px;
+  }
+  .footer-social a:hover {
+    text-decoration: underline;
+  }
+
+  .footer-map iframe {
+    border-radius: 8px;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    border-top: 1px solid #6b4a38;
+    margin-top: 30px;
+    padding-top: 10px;
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom a {
+    color: #f7c87a;
+    text-decoration: none;
+  }
+
+  .footer-bottom a:hover {
+    text-decoration: underline;
+  }
+      /* 🌐 Responsive Design */
+
+      /* For tablets and smaller laptops */
+      @media (max-width: 992px) {
+        .contact-container {
+          flex-direction: column;
+          align-items: center;
+          gap: 30px;
+        }
+
+        form,
+        .contact-info {
+          max-width: 500px;
+        }
+      }
+
+      /* For mobile devices */
+      @media (max-width: 600px) {
+        .contact-section {
+          padding: 40px 15px;
+        }
+
+        .contact-section h2 {
+          font-size: 1.6rem;
+        }
+
+        form {
+          padding: 20px;
+        }
+
+        form input,
+        form textarea {
+          font-size: 0.9rem;
+        }
+
+        .contact-info p {
+          font-size: 0.9rem;
+        }
+
+        .social-links a {
+          display: inline-block;
+          margin: 5px;
+        }
+      }
+      .both-img{
+        display: flex;
+      }
+       .contact-about-container,
+      .footer-container {
+          flex-direction: column;
+          text-align: center;
+      }
+
+
+    @media(max-width: 950px) {
+      .puja-container {
+        grid-template-columns: 1fr; /* mobile-friendly */
+      }
+    }
+
+     
+
+/* HERITAGE RESPONSIVE */
+@media(max-width: 950px) {
+      .puja-container {
+        grid-template-columns: 1fr; /* mobile-friendly */
+      }
+}
+    @media (max-width: 600px) {
+  .puja-card {
+    width: 90%;
+  }
+
+  .puja-card-content h3 {
+    font-size: 1.3em;
+  }
+
+  .puja-card-content p {
+    font-size: 1em;
+  }
+
+  .heritage h2 {
+    font-size: 1.7em;
+  }
+
+  .heritage p {
+    font-size: 1em;
+  }
+  
+}
+
+  </style>
+</head>
+<body>
+ <!-- NAVBAR SECTION -->
+<nav class="navbar">
+    <div class="logo">
+      <img src="Images/puja.png" alt="logo" class="logo-img">
+      <span class="header">Jagadhatri Puja</span>
+    </div>
+
+    <ul class="nav_menu">
+      <li class="nav_item"><a href="index.html" class="nav_link">Home</a></li>
+      <li class="nav_item"><a href="gallery.html" class="nav_link">Gallery</a></li>
+
+      <!-- Dropdown Menu -->
+      <li class="nav_item dropdown">
+        <a href="#" class="nav_link">Theme 2025 ▾</a>
+        <ul class="dropdown_menu">
+          <li><a href="mankundu.html">Mankundu</a></li>
+          <li><a href="chandannagar.html">Chandannagar</a></li>
+       
+          <li><a href="bhadreswar.html">Bhadreswar</a></li>
+             <li><a href="heritage.html">Heritage</a></li>
+        </ul>
+      </li>
+
+      <li class="nav_item"><a href="about.html" class="nav_link">About Us</a></li>
+      <li class="nav_item"><a href="contact.html" class="nav_link">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger Menu -->
+    <div class="haamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+       <div class="menu-toggle" id="menu-toggle">
+          <i class="fa-solid fa-bars"></i>
+        </div>
+  </nav>
+
+  <section class="heritage">
+    <h2>OUR HERITAGE PUJA'S</h2>
+    <p>These heritage pujas preserve the legacy of devotion, faith, and tradition across generations.</p>
+
+    <div class="puja-container">
+
+      <!-- Column 1 -->
+    <!-- RANI MAA-->
+      <div class="puja-card">
+        <div class="puja-image">
+          <img src="Images/HERITAGE_PUJA/RANI-MA.jpg" alt="Rani Maa Puja">
+        </div>
+        <div class="puja-card-content">
+          <h3>RANI MAA</h3>
+          
+          <p><strong>History:</strong> <strong>Rani Maa</strong> is the nickname for the largest Jagadhatri idol in Chandannagar, named for her regal, golden attire, which was a stark contrast to the traditional white<strong> Dak er Saaj</strong> (decorated with a specific type of white ornamentation) used for other idols during the French colonial period. This unique, elaborate, gold-embellished style gave the idol a <strong>queenly</strong> look, hence the name <strong>Rani Maa</strong>.</p>
+          <br><br>
+
+          <a href="https://maps.app.goo.gl/37SNqqnwMH3Ka8KC7" target="_blank" class="location-link">
+            <i class="fa-solid fa-location-dot"></i>Location
+          </a>
+        </div>
+      </div>
+
+      <div class="puja-card">
+        <div class="puja-image">
+          <img src="Images/HERITAGE_PUJA/BURI-MAA.jpeg" alt="Buri Maa Puja">
+        </div>
+        <div class="puja-card-content">
+          <h3>BURI MAA</h3>
+          <p><strong>History:</strong> The history of Tetultala or<strong> Buri Maa </strong>in Bhadreshwar relates to the Gourhati Tetultala Jagadhatri Puja, one of the oldest and most revered in the region, established in 1789 by Dataram Sur. It is a historic and tantric-heritage puja that has grown over generations, known for its strict adherence to ancient rituals and its massive popularity, drawing thousands of devotees for its elaborate celebrations. The puja is also known for the unique tradition of<strong> men wearing women's clothes</strong> during the <strong>'devi-baran'</strong> ceremony.</p>
+          <br><br>
+          <a href="https://maps.app.goo.gl/YOUR_MAP_LINK_1" target="_blank" class="location-link">
+            <i class="fa-solid fa-location-dot"></i>Location
+          </a>
+
+          
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+<!-- ADI MAA-->
+      <div class="puja-card">
+        <div class="puja-image">
+          <img src="Images/HERITAGE_PUJA/Adi-Ma.jpeg" alt="Adi Maa Puja">
+        </div>
+        <div class="puja-card-content">
+          <h3>ADI MAA</h3>
+          
+          <p><strong>History:</strong> The Chaul Patty Jagadhatri Puja, also known as <strong>Adi Maa</strong>, is believed to be the oldest and most revered public Jagadhatri Puja in Chandannagar. Its history is connected to the region's commercial past and its time under French rule. The exact origin year is unknown, but it is said to date back more than <strong>300 years</strong> .</p>
+          <br><br>
+          <a href="https://maps.app.goo.gl/7RyH7vbS4HU9XKNm6" target="_blank" class="location-link">
+            <i class="fa-solid fa-location-dot"></i> Location
+          </a>
+        </div>
+      </div>
+<!--MEJO MAA-->
+      <div class="puja-card">
+        <div class="puja-image">
+          <img src="Images/HERITAGE_PUJA/Mejo ma.jpg" alt="Mejo Maa Puja">
+        </div>
+        <div class="puja-card-content">
+          <h3>MEJO MAA</h3>
+          
+          <p><strong>History:</strong> The <strong>Kapoor Potty</strong> or <strong>Mejo Maa</strong> Jagadhatri Puja is one of the most prominent and popular pujas in Chandannagar, though its exact origin is part of the larger, somewhat ambiguous history of the festival in the city. While specific records for this committee are scarce, its history is deeply intertwined with the development of Chandannagar's Jagadhatri Puja, which evolved from an aristocratic family affair into a massive community event.</p>
+          <br><br>
+          <a href="https://maps.app.goo.gl/bikhEMvcwLa6oPtb8" target="_blank" class="location-link">
+            <i class="fa-solid fa-location-dot"></i>Location
+          </a>
+          
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+<!-- ADI HALDARPARA-->
+      <div class="puja-card">
+        <div class="puja-image">
+          <img src="Images/HERITAGE_PUJA/Adi-Haldarpara.jpeg" alt="Adi-Haladarpara">
+        </div>
+        <div class="puja-card-content">
+          <h3>ADI HALDARPARA</h3>
+          
+          <p><strong>History:</strong> At Halderpara (Adi), we believe that Jagadhatri Puja is more than a festival—it is a sacred tradition that strengthens our bond with faith, culture, and community. As one of the esteemed puja committees in Chandannagar, we dedicate ourselves to curating an unforgettable experience that blends devotion with artistic magnificence.</p>
+          <br><br>
+          <a href="https://maps.app.goo.gl/t5dkEGJf7HyjYodU9" target="_blank" class="location-link">
+            <i class="fa-solid fa-location-dot"></i> Location
+          </a>
+        </div>
+      </div>
+<!-- BAGBAZAR SORBOJONIN-->
+      <div class="puja-card">
+        <div class="puja-image">
+          <img src="Images/HERITAGE_PUJA/Bagbazar.jpeg" alt="Bagbazar-sorbojonin">
+        </div>
+        <div class="puja-card-content">
+          <h3>BAGBAZAR SORBOJONIN</h3>
+          
+          <p><strong>History:</strong> The Bagbazar Sarbojanin Jagadhatri Puja in Chandannagar is one of the region's oldest and most famous pujas, celebrated since the <strong> 18th century</strong>. It is associated with the Chandannagar Jagadhatri Puja, which was transformed into a large community festival with help from the French authorities who patronized it with funds and infrastructure, including elaborate electric lights and grand immersion processions. While the Bagbazar committee is a key part of the modern event, the history of the puja itself predates the committee, with records of the deity's worship dating back to the 18th century. </p>
+          <br><br>
+          <a href="https://maps.app.goo.gl/zUArAnJpYkNtKkry8" target="_blank" class="location-link">
+            <i class="fa-solid fa-location-dot"></i> Location
+          </a>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+<!-- ===== Jagadhatri Puja SEO Footer ===== -->
+
+<footer class="footer-section">
+  <div class="footer-container">
+    <div class="footer-about">
+      <h3>About Jagadhatri Puja</h3>
+      <p>
+        <!-- <strong>Jagadhatri Puja Committee [Your City]</strong> organizes one of the most vibrant and spiritual
+        <em>Jagadhatri Puja celebrations</em> in [Your Location].  
+        Our mission is to preserve tradition, promote culture, and bring people together under the divine blessings
+        of <strong>Maa Jagadhatri</strong>. -->
+
+        Dedicated to preserving and promoting the rich cultural heritage of <strong>Chandannagar Jagadhatri Puja </strong> and fostering community connections through digital platforms. We celebrate the divine mother Jagadhatri and bring together devotees from around the world.
+      </p>
+    </div>
+
+    <div class="footer-links">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="theme.html">Events</a></li>
+        <li><a href="contact.html">Contact</a></li><br><br>
+        <li>Terms & Conditions</li>
+        <li>Privacy Policy</li>
+      </ul>
+    </div>
+
+    <div class="footer-contact">
+      <h4>Contact Info</h4>
+      <p><strong>Address:</strong> [Chandannagar , India , West Bengal , 712124]</p>
+      <p><strong>Email:</strong> <a href="mailto:soupritag@gmail.com ">[soupritag@gmail.com]</a></p>
+      <p><strong>Phone:</strong> <a href="tel:+91-9064172420">+91-9064172420</a></p>
+      <div class="footer-social">
+       <a href="https://www.linkedin.com/in/souprita-ghosh-159591320/"><i class="fa-brands fa-linkedin" style="font-size: 25px;"></i>LinkedIn</a>  |
+
+        <a href="https://www.instagram.com/earn.with.souprita237?igsh=ZDNrcDFtNjJrNzU2"><i class="fa-brands fa-instagram"></i>Instragram</a> 
+      </div>
+    </div>
+
+    <div class="footer-map">
+      <h4>Location Map</h4>
+     
+         <img src="Images/image.png" alt="map" width="100%" height="150" style="border:0;"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          class="hover-zoom" >
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span id="year"></span> Jagadhatri Puja Committee [ Chandannagar ]. All Rights Reserved.</p>
+    <p class="credits">Designed & Developed by <a href="contact.html">[Souprita|| Suvodeep  ]</a></p>
+  </div>
+</footer>
+</body>
+<!--AOS LIBRARY JS-->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js" defer></script>
+  <script>
+    const haamburger = document.querySelector(".haamburger");
+    const navMenu = document.querySelector(".nav_menu");
+    const dropdown = document.querySelector(".dropdown");
+
+    haamburger.addEventListener("click", () => {
+      haamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // Mobile dropdown toggle
+    dropdown.addEventListener("click", (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        dropdown.classList.toggle("active");
+      }
+    });
+
+// Auto update copyright year FOOTER
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+
+// Toggle menu
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+// --- Fix: Make dropdown links clickable on mobile ---
+document.querySelectorAll(".dropdown_menu a").forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent dropdown from closing instantly
+    const href = link.getAttribute("href");
+    if (href) {
+      window.location.href = href; // open the correct page
+    }
+  });
+});
+  </script>
+
+</html>

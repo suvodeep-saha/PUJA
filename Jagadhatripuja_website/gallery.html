@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jagadhatri Utsav</title>
+  <link rel="icon" type="image/.png" href="Images/puja.png">
+  <style>
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing : border-box;
+}
+/* BACKGROUND IMAGE */
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("Images/background_img.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  filter: brightness(0.9); 
+  z-index: -1; 
+}
+
+/* NAVBAR SECTION */
+    
+
+  .header{
+    font-family: 'cinzel Decorative',serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin: 0;
+    
+}
+
+.logo-img{
+    height: 80px;
+    width: 80px;
+ 
+}
+.logo {
+  font-weight: bold;
+  font-size: 30px;
+  align-items: center;
+  display: flex;
+  color: #c4bbce;
+  gap: 35px;
+}
+.navbar {
+      background-color: #EF7722;
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1000;
+    }
+
+    li {
+      list-style-type: none;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav_menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .nav_link {
+      transition: 0.7s ease;
+      font-weight: bolder;
+    }
+
+    .nav_link:hover {
+      color: black;
+    }
+
+    /* ========== Dropdown ========== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown_menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #FFECC0;
+      flex-direction: column;
+      min-width: 150px;
+      text-align: left;
+      border-radius: 5px;
+    }
+
+    .dropdown_menu li {
+      padding: 10px;
+    }
+
+    .dropdown_menu li a {
+      color: black;
+      font-weight: 500;
+      font-weight: bold;
+    }
+
+    .dropdown_menu li a:hover {
+      color: white;
+      font-weight: bolder;
+
+    }
+
+    /* Show dropdown on hover (desktop) */
+    .dropdown:hover .dropdown_menu {
+      display: flex;
+    }
+
+    /* ========== Hamburger ========== */
+    .haamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 3px;
+      position: absolute;
+      top : 25px;
+      right : 20px;
+      z-index: 200;
+
+    
+    }
+
+    .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: white;
+      transition: all 0.3s ease-in-out;
+      -webkit-transition: all 0.3s ease-in-out;
+      
+    }
+
+    @media(max-width:768px) {
+      .haamburger {
+        display: flex;
+      }
+
+      .haamburger.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .haamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .haamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .nav_menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        gap: 0;
+        flex-direction: column;
+        background-color: #FCB53B;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+      }
+
+      .nav_item {
+        margin: 16px 0;
+      }
+
+      .nav_menu.active {
+        left: 0;
+      }
+      .nav_menu.show{
+        display : flex;
+
+        
+
+      }
+      /* Dropdown inside mobile menu */
+      .dropdown_menu {
+        position: static;
+        display: none;
+        background-color: #FFECC0;
+        width: 100%;
+      }
+
+      .dropdown.active .dropdown_menu {
+        display: flex;
+      }
+    }
+    /* --- Animation --- */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Responsive Navbar */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  font-size: 26px;
+  color: #f4e3ce;
+}
+
+.menu-toggle i {
+  font-size: 28px;
+}
+@media (max-width: 768px) {
+  body::before {
+    background-position: center;
+    background-attachment: scroll;
+    opacity: 0.25;
+  }
+}
+
+    /*GALLERY*/
+    .gallery {
+      /* padding-left: 45px; */
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      padding: 20px;
+      flex-wrap: wrap;
+      max-width: 1200px;
+      padding: 60px 20px;
+      margin: 0 auto;
+    }
+    .heading{
+      padding-top: 30px;
+    }
+
+    .firstRow,
+    .secondRow,
+    .thirdRow,
+    .fourthRow,
+    .fifthRow,
+    .SixthRow {
+      display: flex;
+      gap: 40px;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    /* Flip container */
+    .flip {
+      width: 200px;
+      height: 200px;
+      perspective: 1000px;
+    }
+
+    .inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.6s;
+      transform-style: preserve-3d;
+    }
+
+    .flip:hover .inner {
+      transform: rotateY(180deg);
+    }
+
+    /* Front and Back faces */
+    .front,
+    .back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 10px;
+      object-fit: cover;
+      backface-visibility: hidden;
+    }
+
+    .back {
+      transform: rotateY(180deg);
+    }
+
+    .inner.active {
+      transform: rotateY(180deg);
+    }
+
+  
+    .hover-zoom {
+      transition: transform 0.5s ease, box-shadow 0.4s ease;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hover-zoom:hover {
+      transform: scale(2.07);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      /* Optional shadow effect */
+    }
+
+    /* ===== Footer Styling ===== */
+    .hover-zoom {
+      transition: transform 0.5s ease, box-shadow 0.4s ease;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hover-zoom:hover {
+      transform: scale(2.07);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      /* Optional shadow effect */
+    }
+
+    .footer-section {
+      background: #2c1a10;
+      color: #f4e3ce;
+      padding: 40px 0px 10px;
+      font-family: "Segoe UI", Roboto, sans-serif;
+      width: 100%;
+      margin: 0;
+      box-sizing: border-box;
+    }
+
+    .footer-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+      padding: 0 15px;
+  
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #f7c87a;
+      margin-bottom: 10px;
+    }
+
+    .footer-section p,
+    .footer-section li {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-links a {
+      color: #f4e3ce;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #f7c87a;
+      text-decoration: underline;
+    }
+
+    .footer-social a {
+      color: #f7c87a;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .footer-social a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-map img {
+      border-radius: 8px;
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #6b4a38;
+      margin-top: 30px;
+      padding: 8px 0 0;
+      font-size: 0.09rem;
+      width: 100%;
+    }
+
+    .footer-bottom a {
+      color: #f7c87a;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🌐 Responsive Design */
+
+    /* For tablets and smaller laptops */
+    @media (max-width: 992px) {
+      .contact-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      form,
+      .contact-info {
+        max-width: 500px;
+      }
+    }
+
+    /* For mobile devices */
+    @media (max-width: 600px) {
+      .contact-section {
+        padding: 40px 15px;
+      }
+
+      .contact-section h2 {
+        font-size: 1.6rem;
+      }
+
+      form {
+        padding: 20px;
+      }
+
+      form input,
+      form textarea {
+        font-size: 0.9rem;
+      }
+
+      .contact-info p {
+        font-size: 0.9rem;
+      }
+
+      .social-links a {
+        display: inline-block;
+        margin: 5px;
+      }
+    }
+
+    .both-img {
+      display: flex;
+    }
+
+    .contact-about-container,
+    .footer-container {
+          flex-direction: column;
+          text-align: center;
+    }
+
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR SECTION -->
+<nav class="navbar">
+    <div class="logo">
+      <img src="Images/puja.png" alt="logo" class="logo-img">
+      <span class="header">Jagadhatri Puja</span>
+    </div>
+
+    <ul class="nav_menu">
+      <li class="nav_item"><a href="index.html" class="nav_link">Home</a></li>
+      <li class="nav_item"><a href="gallery.html" class="nav_link">Gallery</a></li>
+
+      <!-- Dropdown Menu -->
+      <li class="nav_item dropdown">
+        <a href="#" class="nav_link">Theme 2025 ▾</a>
+        <ul class="dropdown_menu">
+          <li><a href="mankundu.html">Mankundu</a></li>
+          <li><a href="chandannagar.html">Chandannagar</a></li>
+          
+          <li><a href="bhadreswar.html">Bhadreswar</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+        </ul>
+      </li>
+
+      <li class="nav_item"><a href="about.html" class="nav_link">About Us</a></li>
+      <li class="nav_item"><a href="contact.html" class="nav_link">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger Menu -->
+    <div class="haamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </nav>
+
+  <div class="heading">
+    <h1 align="center">Puja Moments Captured </h1>
+  </div>
+
+  <div class="gallery">
+    <!-- Fisrst Row -->
+    <div class="firstRow">
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_1.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_19_light_6.jpeg" class="back" alt="first_photo_back">
+        </div>
+    </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_3.jpeg" class="front" alt="second_photo">
+          <img src="Images/Gallery Images/image_13_light_1.jpeg   " class="back" alt="second_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_5.jpeg" class="front" alt="third_photo">
+          <img src="Images/Gallery Images/lg.jpeg" class="back" alt="third_photo_back">
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/ram.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_8.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+
+
+
+    </div>
+    <!--  Second Row   -->
+    <div class="secondRow">
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_9.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_10.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_11.jpeg" class="front" alt="second_photo">
+          <img src="Images/Gallery Images/image_12.jpeg" class="back" alt="second_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/iamge_4.jpeg" class="front" alt="third_photo">
+          <img src="Images/Gallery Images/image_15_light_3.jpeg" class="back" alt="third_photo_back">
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_18_light_6.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_2.jpeg    " class="back" alt="first_photo_back">
+        </div>
+      </div>
+    </div>
+    <!--Third Row-->
+    <div class="thirdRow">
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_14.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_18_light_6.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_16_light_4.jpeg" class="front" alt="second_photo">
+          <img src="Images/Gallery Images/image_8.jpeg" class="back" alt="second_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_13_light_1.jpeg" class="front" alt="third_photo">
+          <img src="Images/Gallery Images/neww_image_1.jpeg" class="back" alt="third_photo_back">
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/new_image.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_19_light_8.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+    </div>
+
+    <div class="firstRow">
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/new_image_3.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_19_light_6.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_3.jpeg" class="front" alt="second_photo">
+          <img src="Images/Gallery Images/image_13_light_1.jpeg   " class="back" alt="second_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_15.jpeg" class="front" alt="third_photo">
+          <img src="Images/Gallery Images/image_14_light_2.jpeg" class="back" alt="third_photo_back">
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/iamge_7.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_8.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+
+
+
+    </div>
+    <!--  Second Row   -->
+    <div class="secondRow">
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/iamge_7.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/image_15.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_19_light_6.jpeg" class="front" alt="second_photo">
+          <img src="Images/Gallery Images/image_12.jpeg" class="back" alt="second_photo_back">
+        </div>
+      </div>
+
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_16.jpeg" class="front" alt="third_photo">
+          <img src="Images/Gallery Images/image_15_light_3.jpeg" class="back" alt="third_photo_back">
+        </div>
+      </div>
+      <div class="flip">
+        <div class="inner">
+          <img src="Images/Gallery Images/image_10.jpeg" class="front" alt="first_photo">
+          <img src="Images/Gallery Images/maa.jpeg" class="back" alt="first_photo_back">
+        </div>
+      </div>
+    </div>
+    </div>
+
+    <!-- ===== Jagadhatri Puja SEO Footer ===== -->
+
+    <footer class="footer-section">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>About Jagadhatri Puja</h3>
+          <p>
+            <!-- <strong>Jagadhatri Puja Committee [Your City]</strong> organizes one of the most vibrant and spiritual
+        <em>Jagadhatri Puja celebrations</em> in [Your Location].  
+        Our mission is to preserve tradition, promote culture, and bring people together under the divine blessings
+        of <strong>Maa Jagadhatri</strong>. -->
+
+            Dedicated to preserving and promoting the rich cultural heritage of <strong>Chandannagar Jagadhatri Puja
+            </strong> and fostering community connections through digital platforms. We celebrate the divine mother
+            Jagadhatri and bring together devotees from around the world.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="theme.html">Events</a></li>
+            <li><a href="contact.html">Contact</a></li><br><br>
+            <li>Terms & Conditions</li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p><strong>Address:</strong> [Chandannagar , India , West Bengal , 712124]</p>
+          <p><strong>Email:</strong> <a href="mailto:soupritag@gmail.com ">soupritag@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+91-9064172420">+91-9064172420</a></p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/souprita-ghosh-159591320/"><i class="fa-brands fa-linkedin"
+                style="font-size: 25px;"></i>LinkedIn</a> |
+
+            <a href="https://www.instagram.com/earn.with.souprita237?igsh=ZDNrcDFtNjJrNzU2"><i
+                class="fa-brands fa-instagram" style="font-size: 25px;"></i>Instagram</a>
+          </div>
+        </div>
+
+        <div class="footer-map">
+          <h4>Location Map</h4>
+
+          <img src="Images/image.png" alt="map" width="100%" height="150" style="border:0;" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="hover-zoom">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Jagadhatri Puja Committee [ Chandannagar ]. All Rights Reserved.</p>
+        <p class="credits">Designed & Developed by <a href="contact.html">[Souprita|| Suvodeep ]</a></p>
+      </div>
+    </footer>
+
+</body>
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js" defer></script>
+  <script>
+    const haamburger = document.querySelector(".haamburger");
+    const navMenu = document.querySelector(".nav_menu");
+    const dropdown = document.querySelector(".dropdown");
+
+    haamburger.addEventListener("click", () => {
+      haamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // Mobile dropdown toggle
+    dropdown.addEventListener("click", (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        dropdown.classList.toggle("active");
+      }
+    });
+
+// Auto update copyright year FOOTER
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+// Toggle menu
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+// --- Fix: Make dropdown links clickable on mobile ---
+document.querySelectorAll(".dropdown_menu a").forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent dropdown from closing instantly
+    const href = link.getAttribute("href");
+    if (href) {
+      window.location.href = href; // open the correct page
+    }
+  });
+});
+</script>
+
+</html>

@@ -1,0 +1,1726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jagadhatri Utsav</title>
+
+  <link rel="icon" type="image/.png" href="Images/puja.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+  <style>
+     * {
+    margin: 0;
+    padding: 0;
+    box-sizing : border-box;
+}
+/* BACKGROUND IMAGE */
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("Images/background_img.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  filter: brightness(0.9); 
+  z-index: -1; 
+}
+
+/* NAVBAR SECTION */
+    
+
+  .header{
+    font-family: 'cinzel Decorative',serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin: 0;
+    
+}
+
+.logo-img{
+    height: 80px;
+    width: 80px;
+ 
+}
+.logo {
+  font-weight: bold;
+  font-size: 30px;
+  align-items: center;
+  display: flex;
+  color: #c4bbce;
+  gap: 35px;
+}
+.navbar {
+      background-color: #EF7722;
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1000;
+    }
+
+    li {
+      list-style-type: none;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav_menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .nav_link {
+      transition: 0.7s ease;
+      font-weight: bolder;
+    }
+
+    .nav_link:hover {
+      color: black;
+    }
+
+    /* ========== Dropdown ========== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown_menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #FFECC0;
+      flex-direction: column;
+      min-width: 150px;
+      text-align: left;
+      border-radius: 5px;
+    }
+
+    .dropdown_menu li {
+      padding: 10px;
+    }
+
+    .dropdown_menu li a {
+      color: black;
+      font-weight: 500;
+      font-weight: bold;
+    }
+
+    .dropdown_menu li a:hover {
+      color: white;
+      font-weight: bolder;
+
+    }
+
+    /* Show dropdown on hover (desktop) */
+    .dropdown:hover .dropdown_menu {
+      display: flex;
+    }
+
+    /* ========== Hamburger ========== */
+    .haamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 3px;
+      position: absolute;
+      top : 25px;
+      right : 20px;
+      z-index: 200;
+
+    
+    }
+
+    .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: white;
+      transition: all 0.3s ease-in-out;
+      -webkit-transition: all 0.3s ease-in-out;
+      
+    }
+
+    @media(max-width:768px) {
+      .haamburger {
+        display: flex;
+      }
+
+      .haamburger.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .haamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .haamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .nav_menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        gap: 0;
+        flex-direction: column;
+        background-color: #FCB53B;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+      }
+
+      .nav_item {
+        margin: 16px 0;
+      }
+
+      .nav_menu.active {
+        left: 0;
+      }
+      .nav_menu.show{
+        display : flex;
+
+        
+
+      }
+      /* Dropdown inside mobile menu */
+      .dropdown_menu {
+        position: static;
+        display: none;
+        background-color: #FFECC0;
+        width: 100%;
+      }
+
+      .dropdown.active .dropdown_menu {
+        display: flex;
+      }
+    }
+    /* --- Animation --- */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Responsive Navbar */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  font-size: 26px;
+  color: #f4e3ce;
+}
+
+.menu-toggle i {
+  font-size: 28px;
+}
+@media (max-width: 768px) {
+  body::before {
+    background-position: center;
+    background-attachment: scroll;
+    opacity: 0.25;
+  }
+}
+
+    /* Container for all cards */
+   .card-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        width: 100%;
+        max-width: 1200px;
+        padding: 60px 20px;
+        margin: 0 auto;
+      }
+
+    /* Animated gradient border */
+    .border-animate {
+      position: relative;
+      padding: 4px;
+      border-radius: 20px;
+      background: linear-gradient(45deg,
+          #ff0000,
+          #ff7300,
+          #fffb00,
+          #48ff00,
+          #00ffd5,
+          #002bff,
+          #7a00ff,
+          #ff00c8,
+          #ff0000);
+      background-size: 400%;
+      animation: borderMove 6s linear infinite;
+      width: 300px;
+    }
+
+    @keyframes borderMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Card design */
+    .card {
+      background: #fff;
+
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 28px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      color: #222;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .list-group {
+      list-style: none;
+      margin: 10px 18px;
+
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .list-group-item {
+
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+      color: #333;
+      padding-left: 10px;
+    }
+
+    .list-group-item:last-child {
+      border-bottom: none;
+    }
+
+    .card-body:last-of-type {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 18px 18px;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .card-link:hover {
+      color: #0056b3;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .card-container {
+        gap: 20px;
+      }
+
+      .border-animate {
+        width: 90%;
+        max-width: 320px;
+      }
+    }
+
+    /* LOCATION*/
+    .location-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0e5dcc;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .location-link:hover {
+      color: #25be14;
+    }
+
+    .list-group li {
+      margin: 10px;
+    }
+        /* ===== Footer Styling ===== */
+    .hover-zoom {
+      transition: transform 0.5s ease, box-shadow 0.4s ease;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hover-zoom:hover {
+      transform: scale(2.07);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      /* Optional shadow effect */
+    }
+
+    .footer-section {
+      background: #2c1a10;
+      color: #f4e3ce;
+      padding: 40px 20px 10px;
+      font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #f7c87a;
+      margin-bottom: 10px;
+    }
+
+    .footer-section p,
+    .footer-section li {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links a {
+      color: #f4e3ce;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #f7c87a;
+      text-decoration: underline;
+    }
+
+    .footer-social a {
+      color: #f7c87a;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .footer-social a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-map iframe {
+      border-radius: 8px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #6b4a38;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom a {
+      color: #f7c87a;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🌐 Responsive Design */
+
+    /* For tablets and smaller laptops */
+    @media (max-width: 992px) {
+      .contact-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      form,
+      .contact-info {
+        max-width: 500px;
+      }
+    }
+
+    /* For mobile devices */
+    @media (max-width: 600px) {
+      .contact-section {
+        padding: 40px 15px;
+      }
+
+      .contact-section h2 {
+        font-size: 1.6rem;
+      }
+
+      form {
+        padding: 20px;
+      }
+
+      form input,
+      form textarea {
+        font-size: 0.9rem;
+      }
+
+      .contact-info p {
+        font-size: 0.9rem;
+      }
+
+      .social-links a {
+        display: inline-block;
+        margin: 5px;
+      }
+    }
+
+    .both-img {
+      display: flex;
+    }
+
+    .contact-about-container,
+    .footer-container {
+          flex-direction: column;
+          text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR SECTION -->
+<nav class="navbar">
+    <div class="logo">
+      <img src="Images/puja.png" alt="logo" class="logo-img">
+      <span class="header">Jagadhatri Puja</span>
+    </div>
+
+    <ul class="nav_menu">
+      <li class="nav_item"><a href="index.html" class="nav_link">Home</a></li>
+      <li class="nav_item"><a href="gallery.html" class="nav_link">Gallery</a></li>
+
+      <!-- Dropdown Menu -->
+      <li class="nav_item dropdown">
+        <a href="#" class="nav_link">Theme 2025 ▾</a>
+        <ul class="dropdown_menu">
+          <li><a href="mankundu.html">Mankundu</a></li>
+          <li><a href="chandannagar.html">Chandannagar</a></li>
+          
+          <li><a href="bhadreswar.html">Bhadreswar</a></li>
+          <li><a href="heritage.html">Heritage</a></li>
+        </ul>
+      </li>
+
+      <li class="nav_item"><a href="about.html" class="nav_link">About Us</a></li>
+      <li class="nav_item"><a href="contact.html" class="nav_link">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger Menu -->
+    <div class="haamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </nav>
+
+  <div class="card-container">
+    <!-- Card 1 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/prekhapot.jfif" alt="Image 1" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            PREKKHAPOT
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Khalishani</li>
+          <li class="list-group-item">YEARS - 77</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/ZgotaBZj43WbvgF3A" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/fotokgora.jpg" alt="Image 2" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">Mondir</h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Fotokgora</li>
+          <li class="list-group-item">YEARS - 80</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/33NYkP2zAc1aMCpv5" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/ak noi ak.jfif" alt="Image 3" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            AK NOI AK
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Bagbazar</li>
+          <li class="list-group-item">YEARS - 52</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/gfbymYjwV2CuMwjE8" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/bagbajar- babupukur.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            UTSHORGO
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Bagbazar Baburpukur Dhar</li>
+          <li class="list-group-item">YEARS - 51</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/Pma9oghRosRXKj2S7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 5-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/vidyalankar.jpg" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">Mondir</h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Vidyalankar</li>
+          <li class="list-group-item">YEARS - 52</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/3e9p3zq3MCWx93Pz5" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 6-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/helapukur.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            JAGADHATRI SORNAM
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Hela pukur</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/R6MRmMLkiuJFmrPc9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 7-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/haimanti.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            HAIMONTI PALACE
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Uttaranchal Santan Sangha</li>
+          <li class="list-group-item">YEARS - 49</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/YjAzqfXDGPsXTQgQ9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+      <!--card 8-->
+    </div>
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/kataTar.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            KANTATAR
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Kalupukur Gorer Dhar</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/43rcdvRhGmyu83j16" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 9-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/basa.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BASA
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Boro Chapatala</li>
+          <li class="list-group-item">YEARS - 63</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/yKs3jhkUWVmU5GNY7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 10-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/kolpodayan.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            KOLPOYODYAN
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Boro panchanantala</li>
+          <li class="list-group-item">YEARS - 52</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/py9usPjtsDomAqQ58" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 11-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/bor kalitola.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            RAJASTHAN PRANGAN
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Boro Kalitala</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/w4wSGoWY3tGcwEuKA" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 12-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/bor dighir dhar.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            MUKTI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Boro Dighir Dhar</li>
+          <li class="list-group-item">YEARS - 73</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/KH8sYUigunuNCCts6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 13-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/tobu mone rekho.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            TOBU MONE REKHO
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Kundughat Dalan</li>
+          <li class="list-group-item">YEARS - 46</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/y6di8FdKKL8CYEQf6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 14-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/maer ghore mohakal.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            MAYER GHORE MAHAKAL
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Kundughat</li>
+          <li class="list-group-item">YEARS - 54</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/s5vPnqzUWpsgoEPB7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 15-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/karusilpo.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            KARU SILPER ALOKE
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Jompukurdhar</li>
+          <li class="list-group-item">YEARS - 50</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/URrmg7Frdi1Rywsw6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 16-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/atmasakti.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            ATTOSOKTIR ANNESWAN
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Ganj sitalatala</li>
+          <li class="list-group-item">YEARS - 51</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/6ErJ4B7oyY6qSMtm6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 17-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/katapukur_choumatha.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SINDHU SOBHHOTA OTAR SOMO SAMAYIK SOBHHOTAR SILPO DORSON
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Kantapukur chaumatha</li>
+          <li class="list-group-item">YEARS - 47</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/oPXiW3QFVVRPsncp8" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 18-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/thailand.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            THAILAND ER MUSIUM
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Surerpukur</li>
+          <li class="list-group-item">YEARS - 37</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/RC4PiLef4WjSofM27" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 19-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/durotto.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            DURATTO
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Narua</li>
+          <li class="list-group-item">YEARS - 73</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/TZr5nah9c11AkuN59" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 20-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/sristi.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SRISTI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Narua Sarkar Para</li>
+          <li class="list-group-item">YEARS - 53</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/StNo1gTcfVAbkZ2g8" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 21-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/DSA.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            DSARTA
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Haridradanga</li>
+          <li class="list-group-item">YEARS - 60</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/oNuhtQsM9H6iiZoq6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 22-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/borenno.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BARENNO BANGALI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Subhaspally</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/W1jrYwGP7gatkoHy5" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 23-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/rajasthani.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            RAJASTHANI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Brahminpara Jagarani Samity</li>
+          <li class="list-group-item">YEARS - 41</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/2dwQnGSjo3VuUbVe7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 24-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/tejwasini.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            TEJOSHINI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Khalishani Bowbazar</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/3ADW6Ms5Wnm7ExjS9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 25-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/ora saj ghore.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            ORA SAJ GORE
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Gandolpara Manashatala</li>
+          <li class="list-group-item">YEARS -</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/55bHRzvJZyTE64XY7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 26-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/bandhan.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BANDHAN
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Gondalpara kacharighat</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/7hbxiYQfgTSZQa349" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 27-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/srijan.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SRIJON SAMHAR
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Gondalpara Charmondirtola</li>
+          <li class="list-group-item">YEARS - 82</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/YGQpStKUKdQeSTKH9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 28-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/bhitemati.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            VITE MATI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Gondalpara Satghat</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/Hdp2LtXgB6nfHB9bA" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 29-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/sabekiana.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SABEKIYANA
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Gandolpara Kabadi Club</li>
+          <li class="list-group-item">YEARS - 47</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/RH5ZdUA216GgtSmC7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 30-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/debi_sokti.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            Debi sokti
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Kuthir Math North</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/sBkyfU8mft7iqBEq9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 31-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/ocholayoton.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            ACHALAYATON
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Lalbagan padri para</li>
+          <li class="list-group-item">YEARS - 58</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/1ai54XnD3aVaK2K87" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 32-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/somporko.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SOMPORKER BINISUTO
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Rathersorok Sambashibtala</li>
+          <li class="list-group-item">YEARS - 55</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/hLa4urh3W5E71oKA8" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 33-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/biborton.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BIBORTON
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Litchutala</li>
+          <li class="list-group-item">YEARS - 86</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/AVZArEwZNwU12u4e7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 34-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/gopalbag.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            LALKELLA
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Gopalbag</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/VAXkzgSKAnSPd1od6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 35-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/nyai mondir.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            NAI MANDIR
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Haldarpara Sasthitola</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/8NMPZNWKDrheGrcK6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 36-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/burima.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BURIMA ABAR KASHI DHAM E
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Adi Haldarpara</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/GoX3fF4qKoFyn6Ja7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 37-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/utsorgo.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            UTSARGA
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Sabinara</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/GoX3fF4qKoFyn6Ja7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 38-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/abohoman.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            ABOHOMAN
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Sahebbagan Kapalipara</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/ovEL219Pr7UzXNd7A" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 39-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/potua.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            POTUA THAKUK POTUA BACHUK
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Mahila Samiti</li>
+          <li class="list-group-item">YEARS - 54</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/scg3Wp9Jd3ysAzb66" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 40-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/metta.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SRIJONE NAYON METTA
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Barasat Dakshin</li>
+          <li class="list-group-item">YEARS - 57</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/f9zWtcgPfKEnJBvz8" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 41-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/uropian.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            UROPIAN STHAPOTTO
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Chandannagar Sitalatala</li>
+          <li class="list-group-item">YEARS - 49</li>
+          <li class="list-group-item">
+            <p>
+              <strong> [ Location Not Founded . We Apologize . ] </strong>
+            </p>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 42-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/mullobodh.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            MULLOBODH
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Padripara</li>
+          <li class="list-group-item">YEARS - 42</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/TzhfEiW56eqjqfZz5" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 43-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/seventy6.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            76 ER MA 75 ER DESE A SOHOR SE SOMOYE
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Besohata</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/Dd9LouYWUgnLYF5u6" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 44-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/nepotthe.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase;">
+            NEPOTHHE
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Duplex potti</li>
+          <li class="list-group-item">YEARS - 63</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/XizEqqZDi7LeduPWA" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 45-->
+
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/maaa.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            MATRIRUPE JATIRMOYEE
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Surerpukur Gorerdhar</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/6je88CovvT7uib3H7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 46-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/duplex.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BARNOPORICHOI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Duplex potti kultola</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/kR5asQmoMCFzbm878" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 47-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/alibaba.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            ALI BABAR CHICHING FAK
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Horerpukurdhar</li>
+          <li class="list-group-item">YEARS - 44</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/qemdKZckNViLUxCg7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 48-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/mayur.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            MAYUR MOHOL
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Narua Panchanontola Ghoshbagan</li>
+          <li class="list-group-item">YEARS - 14</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/FLvWpCwNeL3LMeQc7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 49-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/lokz.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            LOKOG
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Borobazar</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/jJpNCAHmBRCk5v7r9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 50-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/mayur.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            MAYUR MOHOL
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Narua Panchanontola Ghoshbagan</li>
+          <li class="list-group-item">YEARS - 14</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/FLvWpCwNeL3LMeQc7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 51-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/lokz.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            LOKOG
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Borobazar</li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/jJpNCAHmBRCk5v7r9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 52-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/sokti_swarupini.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            SOKTI SWARUPINI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Boiddopota</li>
+          <li class="list-group-item">YEARS - 55</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/UPHmw7jwBZnaHp6y7" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 53-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/suksunaton.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            BONDI
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Suksanatontola Benepukurdhar</li>
+          <li class="list-group-item">YEARS - 54</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/21vhuzhzieBHz4z59" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <!--card 54-->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/THEME_IMAGES/chandannagar_Images/dokra.jfif" alt="Image 4" />
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">
+            HARIYE JAYOA DOKRA SILPO
+          </h5>
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Adi Mahadanga</li>
+          <li class="list-group-item">YEARS - 48</li>
+          <li class="list-group-item">
+            <a href="https://maps.app.goo.gl/XzHwQeuVKWbJfd6P9" target="_blank" class="location-link"><i
+                class="fa-solid fa-location-dot"></i>Location</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <!-- ===== Jagadhatri Puja SEO Footer ===== -->
+
+    <footer class="footer-section">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>About Jagadhatri Puja</h3>
+          <p>
+            <!-- <strong>Jagadhatri Puja Committee [Your City]</strong> organizes one of the most vibrant and spiritual
+        <em>Jagadhatri Puja celebrations</em> in [Your Location].  
+        Our mission is to preserve tradition, promote culture, and bring people together under the divine blessings
+        of <strong>Maa Jagadhatri</strong>. -->
+
+            Dedicated to preserving and promoting the rich cultural heritage of <strong>Chandannagar Jagadhatri Puja
+            </strong> and fostering community connections through digital platforms. We celebrate the divine mother
+            Jagadhatri and bring together devotees from around the world.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="theme.html">Events</a></li>
+            <li><a href="contact.html">Contact</a></li><br><br>
+            <li>Terms & Conditions</li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p><strong>Address:</strong> [Chandannagar , India , West Bengal , 712124]</p>
+          <p><strong>Email:</strong> <a href="mailto:soupritag@gmail.com ">soupritag@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+91-9064172420">+91-9064172420</a></p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/souprita-ghosh-159591320/"><i class="fa-brands fa-linkedin"
+                style="font-size: 25px;"></i>LinkedIn</a> |
+
+            <a href="https://www.instagram.com/earn.with.souprita237?igsh=ZDNrcDFtNjJrNzU2"><i
+                class="fa-brands fa-instagram" style="font-size: 25px;"></i>Instagram</a>
+          </div>
+        </div>
+
+        <div class="footer-map">
+          <h4>Location Map</h4>
+
+          <img src="Images/image.png" alt="map" width="100%" height="150" style="border:0;" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="hover-zoom">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Jagadhatri Puja Committee [ Chandannagar ]. All Rights Reserved.</p>
+        <p class="credits">Designed & Developed by <a href="contact.html">[Souprita|| Suvodeep ]</a></p>
+      </div>
+    </footer>
+
+</body>
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js" defer></script>
+  <script>
+    const haamburger = document.querySelector(".haamburger");
+    const navMenu = document.querySelector(".nav_menu");
+    const dropdown = document.querySelector(".dropdown");
+
+    haamburger.addEventListener("click", () => {
+      haamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // Mobile dropdown toggle
+    dropdown.addEventListener("click", (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        dropdown.classList.toggle("active");
+      }
+    });
+
+// Auto update copyright year FOOTER
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+// Toggle menu
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+// --- Fix: Make dropdown links clickable on mobile ---
+document.querySelectorAll(".dropdown_menu a").forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent dropdown from closing instantly
+    const href = link.getAttribute("href");
+    if (href) {
+      window.location.href = href; // open the correct page
+    }
+  });
+});
+</script>
+
+</html>

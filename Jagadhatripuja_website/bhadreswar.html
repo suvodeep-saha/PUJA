@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jagadhatri Utsav</title>
+  <link rel="icon" type="image/.png" href="Images/puja.png">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing : border-box;
+}
+/* BACKGROUND IMAGE */
+body {
+  position: relative;
+  min-height: 100vh;
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("Images/background_img.jpeg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.2;
+  filter: brightness(0.9); 
+  z-index: -1; 
+}
+
+/* NAVBAR SECTION */
+    
+
+  .header{
+    font-family: 'cinzel Decorative',serif;
+    font-size: 28px;
+    letter-spacing: 2px;
+    margin: 0;
+    
+}
+
+.logo-img{
+    height: 80px;
+    width: 80px;
+ 
+}
+.logo {
+  font-weight: bold;
+  font-size: 30px;
+  align-items: center;
+  display: flex;
+  color: #c4bbce;
+  gap: 35px;
+}
+.navbar {
+      background-color: #EF7722;
+      min-height: 70px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1000;
+    }
+
+    li {
+      list-style-type: none;
+    }
+
+    a {
+      color: white;
+      text-decoration: none;
+    }
+
+    .nav_menu {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .nav_link {
+      transition: 0.7s ease;
+      font-weight: bolder;
+    }
+
+    .nav_link:hover {
+      color: black;
+    }
+
+    /* ========== Dropdown ========== */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown_menu {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background-color: #FFECC0;
+      flex-direction: column;
+      min-width: 150px;
+      text-align: left;
+      border-radius: 5px;
+    }
+
+    .dropdown_menu li {
+      padding: 10px;
+    }
+
+    .dropdown_menu li a {
+      color: black;
+      font-weight: 500;
+      font-weight: bold;
+    }
+
+    .dropdown_menu li a:hover {
+      color: white;
+      font-weight: bolder;
+
+    }
+
+    /* Show dropdown on hover (desktop) */
+    .dropdown:hover .dropdown_menu {
+      display: flex;
+    }
+
+    /* ========== Hamburger ========== */
+    .haamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 3px;
+      position: absolute;
+      top : 25px;
+      right : 20px;
+      z-index: 200;
+
+    
+    }
+
+    .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: white;
+      transition: all 0.3s ease-in-out;
+      -webkit-transition: all 0.3s ease-in-out;
+      
+    }
+
+    @media(max-width:768px) {
+      .haamburger {
+        display: flex;
+      }
+
+      .haamburger.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+
+      .haamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+
+      .haamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+
+      .nav_menu {
+        position: fixed;
+        left: -100%;
+        top: 70px;
+        gap: 0;
+        flex-direction: column;
+        background-color: #FCB53B;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+        padding: 20px 0;
+      }
+
+      .nav_item {
+        margin: 16px 0;
+      }
+
+      .nav_menu.active {
+        left: 0;
+      }
+      .nav_menu.show{
+        display : flex;
+
+        
+
+      }
+      /* Dropdown inside mobile menu */
+      .dropdown_menu {
+        position: static;
+        display: none;
+        background-color: #FFECC0;
+        width: 100%;
+      }
+
+      .dropdown.active .dropdown_menu {
+        display: flex;
+      }
+    }
+    /* --- Animation --- */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Responsive Navbar */
+.menu-toggle {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  font-size: 26px;
+  color: #f4e3ce;
+}
+
+.menu-toggle i {
+  font-size: 28px;
+}
+@media (max-width: 768px) {
+  body::before {
+    background-position: center;
+    background-attachment: scroll;
+    opacity: 0.25;
+  }
+}
+
+
+
+    /* Container for all cards */
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+
+    /* Animated gradient border */
+    .border-animate {
+      position: relative;
+      padding: 4px;
+      border-radius: 20px;
+      background: linear-gradient(45deg,
+          #ff0000,
+          #ff7300,
+          #fffb00,
+          #48ff00,
+          #00ffd5,
+          #002bff,
+          #7a00ff,
+          #ff00c8,
+          #ff0000);
+      background-size: 400%;
+      animation: borderMove 6s linear infinite;
+      width: 300px;
+    }
+
+    @keyframes borderMove {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Card design */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-title {
+      font-size: 1.2rem;
+      color: #222;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .card-text {
+      color: #555;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .list-group {
+      list-style: none;
+      margin: 10px 18px;
+      border-top: 1px solid #eee;
+      border-bottom: 1px solid #eee;
+    }
+
+    .list-group-item {
+      padding: 10px 0;
+      border-bottom: 1px solid #eee;
+      font-size: 0.9rem;
+      color: #333;
+      padding-left: 10px;
+    }
+
+    .list-group-item:last-child {
+      border-bottom: none;
+    }
+
+    .card-body:last-of-type {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 18px 18px;
+    }
+
+    .card-link {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .card-link:hover {
+      color: #0056b3;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .card-container {
+        gap: 20px;
+        padding-top: 40px;
+        padding-bottom: 20px;
+       
+      }
+
+      .border-animate {
+        width: 90%;
+        max-width: 320px;
+      }
+    }
+
+    /* LOCATION*/
+    .location-link {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0e5dcc;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 10px;
+      padding-left: 4px;
+    }
+
+    .location-link:hover {
+      color: #25be14;
+    }
+
+  /* ===== Footer Styling ===== */
+    .hover-zoom {
+      transition: transform 0.5s ease, box-shadow 0.4s ease;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .hover-zoom:hover {
+      transform: scale(2.07);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      /* Optional shadow effect */
+    }
+
+    .footer-section {
+      background: #2c1a10;
+      color: #f4e3ce;
+      padding: 40px 20px 10px;
+      font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    .footer-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 28px;
+    }
+
+    .footer-section h3,
+    .footer-section h4 {
+      color: #f7c87a;
+      margin-bottom: 10px;
+    }
+
+    .footer-section p,
+    .footer-section li {
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .footer-links a {
+      color: #f4e3ce;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: #f7c87a;
+      text-decoration: underline;
+    }
+
+    .footer-social a {
+      color: #f7c87a;
+      text-decoration: none;
+      margin: 0 5px;
+    }
+
+    .footer-social a:hover {
+      text-decoration: underline;
+    }
+
+    .footer-map iframe {
+      border-radius: 8px;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid #6b4a38;
+      margin-top: 30px;
+      padding-top: 10px;
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom a {
+      color: #f7c87a;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* 🌐 Responsive Design */
+
+    /* For tablets and smaller laptops */
+    @media (max-width: 992px) {
+      .contact-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 30px;
+      }
+
+      form,
+      .contact-info {
+        max-width: 500px;
+      }
+    }
+
+    /* For mobile devices */
+    @media (max-width: 600px) {
+      .contact-section {
+        padding: 40px 15px;
+      }
+
+      .contact-section h2 {
+        font-size: 1.6rem;
+      }
+
+      form {
+        padding: 20px;
+      }
+
+      form input,
+      form textarea {
+        font-size: 0.9rem;
+      }
+
+      .contact-info p {
+        font-size: 0.9rem;
+      }
+
+      .social-links a {
+        display: inline-block;
+        margin: 5px;
+      }
+    }
+
+    .both-img {
+      display: flex;
+    }
+
+    .contact-about-container,
+    .footer-container {
+          flex-direction: column;
+          text-align: center;
+    }
+  </style>
+</head>
+
+<body>
+ <!-- NAVBAR SECTION -->
+<nav class="navbar">
+    <div class="logo">
+      <img src="Images/puja.png" alt="logo" class="logo-img">
+      <span class="header">Jagadhatri Puja</span>
+    </div>
+
+    <ul class="nav_menu">
+      <li class="nav_item"><a href="index.html" class="nav_link">Home</a></li>
+      <li class="nav_item"><a href="gallery.html" class="nav_link">Gallery</a></li>
+
+      <!-- Dropdown Menu -->
+      <li class="nav_item dropdown">
+        <a href="#" class="nav_link">Theme 2025 ▾</a>
+        <ul class="dropdown_menu">
+          <li><a href="mankundu.html">Mankundu</a></li>
+          <li><a href="chandannagar.html">Chandannagar</a></li>
+         
+          <li><a href="bhadreswar.html">Bhadreswar</a></li>
+           <li><a href="heritage.html">Heritage</a></li>
+        </ul>
+      </li>
+
+      <li class="nav_item"><a href="about.html" class="nav_link">About Us</a></li>
+      <li class="nav_item"><a href="contact.html" class="nav_link">Contact</a></li>
+    </ul>
+
+    <!-- Hamburger Menu -->
+    <div class="haamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle">
+      <i class="fa-solid fa-bars"></i>
+    </div>
+  </nav>
+
+  <div class="card-container">
+    <!-- Card 1 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/buri maa.jpeg" alt="Image 1">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">BURI MAA
+          </h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Tetultala </li>
+          <li class="list-group-item">YEARS - 59</li>
+          <li class="list-group-item"><a href="https://share.google/A9o2LUmHGJ94hENWU" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/mondop e noi ma bosbe nijer ghore.jpeg" alt="Image 2">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">MONDOP E NOI MAA BOSBE NIJER GHORE
+          </h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Telinipara Kalitala</li>
+          <li class="list-group-item">YEARS - 71</li>
+          <li class="list-group-item"><a href="https://share.google/gkck65V3FvjXTSN2J" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/nabanno.jpeg" alt="Image 3">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">NABANNA
+          </h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Maniknagar </li>
+          <li class="list-group-item">YEARS - 52</li>
+          <li class="list-group-item"><a href="https://maps.app.goo.gl/4hebS1izs8KcoZAr8" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/tomai ghire he jagonath.jpeg" alt="Image 4">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">TOMAI GHIRE HE JOGONNATH
+          </h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Telinipara kultola </li>
+          <li class="list-group-item">YEARS - 60</li>
+          <li class="list-group-item"><a href="https://share.google/wIhV74rVIMs0JeF6s" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+      <!-- Card 5 -->
+    </div>
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/sunno tulir tane.jpeg" alt="Image 4">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">SUNNE TULIR TAN YOUTH KORNER
+          </h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Bhadreswar Library Road</li>
+          <li class="list-group-item">YEARS - 53</li>
+          <li class="list-group-item"><a href="https://maps.app.goo.gl/SYhFMC7bDtwkWyYm8" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+      <!-- Card 6 -->
+    </div>
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/notun diner alo.jpeg" alt="Image 4">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase">NOTUN DINER ALO
+          </h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Amratola </li>
+          <li class="list-group-item">YEARS - 75</li>
+          <li class="list-group-item"><a href="https://share.google/XX87B6nqT5PyJuEkb" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+    </div>
+    <!-- Card 7 -->
+    <div class="border-animate">
+      <div class="card">
+        <img src="Images/BHADRESWAR_THEME/maa.jpeg" alt="Image 4">
+        <div class="card-body">
+          <h5 class="card-title" style="text-transform: uppercase"> MAA</h5>
+
+        </div>
+        <ul class="list-group">
+          <li class="list-group-item">📌 Jay Bharat Sangha </li>
+          <li class="list-group-item">YEARS - 56</li>
+          <li class="list-group-item"><a href="https://share.google/pHK1FUYOBDi2h6El8" target="_blank"
+              class="location-link">
+              <i class="fa-solid fa-location-dot"></i>Location</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+<!-- ===== Jagadhatri Puja SEO Footer ===== -->
+
+    <footer class="footer-section">
+      <div class="footer-container">
+        <div class="footer-about">
+          <h3>About Jagadhatri Puja</h3>
+          <p>
+            <!-- <strong>Jagadhatri Puja Committee [Your City]</strong> organizes one of the most vibrant and spiritual
+        <em>Jagadhatri Puja celebrations</em> in [Your Location].  
+        Our mission is to preserve tradition, promote culture, and bring people together under the divine blessings
+        of <strong>Maa Jagadhatri</strong>. -->
+
+            Dedicated to preserving and promoting the rich cultural heritage of <strong>Chandannagar Jagadhatri Puja
+            </strong> and fostering community connections through digital platforms. We celebrate the divine mother
+            Jagadhatri and bring together devotees from around the world.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="theme.html">Events</a></li>
+            <li><a href="contact.html">Contact</a></li><br><br>
+            <li>Terms & Conditions</li>
+            <li>Privacy Policy</li>
+          </ul>
+        </div>
+
+        <div class="footer-contact">
+          <h4>Contact Info</h4>
+          <p><strong>Address:</strong> [Chandannagar , India , West Bengal , 712124]</p>
+          <p><strong>Email:</strong> <a href="mailto:soupritag@gmail.com ">soupritag@gmail.com</a></p>
+          <p><strong>Phone:</strong> <a href="tel:+91-9064172420">+91-9064172420</a></p>
+          <div class="footer-social">
+            <a href="https://www.linkedin.com/in/souprita-ghosh-159591320/"><i class="fa-brands fa-linkedin"
+                style="font-size: 25px;"></i>LinkedIn</a> |
+
+            <a href="https://www.instagram.com/earn.with.souprita237?igsh=ZDNrcDFtNjJrNzU2"><i
+                class="fa-brands fa-instagram" style="font-size: 25px;"></i>Instagram</a>
+          </div>
+        </div>
+
+        <div class="footer-map">
+          <h4>Location Map</h4>
+
+          <img src="Images/image.png" alt="map" width="100%" height="150" style="border:0;" allowfullscreen=""
+            loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="hover-zoom">
+          </iframe>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year"></span> Jagadhatri Puja Committee [ Chandannagar ]. All Rights Reserved.</p>
+        <p class="credits">Designed & Developed by <a href="contact.html">[Souprita|| Suvodeep ]</a></p>
+      </div>
+    </footer>
+
+
+</body>
+
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="script.js" defer></script>
+  <script>
+    const haamburger = document.querySelector(".haamburger");
+    const navMenu = document.querySelector(".nav_menu");
+    const dropdown = document.querySelector(".dropdown");
+
+    haamburger.addEventListener("click", () => {
+      haamburger.classList.toggle("active");
+      navMenu.classList.toggle("active");
+    });
+
+    // Mobile dropdown toggle
+    dropdown.addEventListener("click", (e) => {
+      if (window.innerWidth <= 768) {
+        e.preventDefault();
+        dropdown.classList.toggle("active");
+      }
+    });
+
+// Auto update copyright year FOOTER
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+// Toggle menu
+const menuToggle = document.getElementById('menu-toggle');
+const navLinks = document.querySelector('.nav-links');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('show');
+});
+
+// --- Fix: Make dropdown links clickable on mobile ---
+document.querySelectorAll(".dropdown_menu a").forEach(link => {
+  link.addEventListener("click", (e) => {
+    e.stopPropagation(); // prevent dropdown from closing instantly
+    const href = link.getAttribute("href");
+    if (href) {
+      window.location.href = href; // open the correct page
+    }
+  });
+});
+</script>
+
+
+</html>
